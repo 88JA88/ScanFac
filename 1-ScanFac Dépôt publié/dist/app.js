@@ -348,7 +348,7 @@ async function restoreMaster() {
   try {
     if ("showOpenFilePicker" in window) {
       const options = { types: [{ description: "Sauvegarde ScanFac", accept: { "application/json": [".json"] } }], multiple: false };
-      if (dataFolderHandle && await canReadFolder(dataFolderHandle)) options.startIn = dataFolderHandle;
+      if (dataFolderHandle) options.startIn = dataFolderHandle;
       const [handle] = await window.showOpenFilePicker(options);
       await applyMasterFile(await handle.getFile(), handle);
     } else {
@@ -671,10 +671,6 @@ if (newExpenseButton) {
 }
 document.querySelector("#openMasterButton").addEventListener("click", async () => {
   try {
-    if (!masterBackup && dataFolderHandle && await activateFolder(dataFolderHandle) && masterBackup) {
-      alert(`Fichier maître restauré : ${expenses.length} dépense(s) affichée(s).`);
-      return;
-    }
     await restoreMaster();
     if (masterBackup) alert(`Fichier maître restauré : ${expenses.length} dépense(s) affichée(s).`);
   } catch { alert("Ce fichier n’est pas un fichier maître ScanFac valide."); }
