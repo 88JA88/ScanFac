@@ -347,7 +347,9 @@ async function saveMaster(createOnly = false) {
 async function restoreMaster() {
   try {
     if ("showOpenFilePicker" in window) {
-      const [handle] = await window.showOpenFilePicker({ types: [{ description: "Sauvegarde ScanFac", accept: { "application/json": [".json"] } }], multiple: false });
+      const options = { types: [{ description: "Sauvegarde ScanFac", accept: { "application/json": [".json"] } }], multiple: false };
+      if (dataFolderHandle && await canReadFolder(dataFolderHandle)) options.startIn = dataFolderHandle;
+      const [handle] = await window.showOpenFilePicker(options);
       await applyMasterFile(await handle.getFile(), handle);
     } else {
       document.querySelector("#restoreInput").click();
